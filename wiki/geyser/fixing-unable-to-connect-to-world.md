@@ -40,7 +40,7 @@ Especially on mobile devices, sometimes just restarting Minecraft fixes the issu
 
 ### Is it the server or the client? {/* #is-it-the-server-or-the-client */}
 
-Run your Java server IP and Bedrock address here: https://mcsrvstat.us/. It's a great way of determining if the server is reachable in the first place. 
+Run your Java server IP and Bedrock address here: https://mcsrvstat.us/. Another option is https://www.mc-status.com/, which checks the Java and the Bedrock side of an address in one go (Bedrock on UDP port 19132). It's a great way of determining if the server is reachable in the first place. 
 Additionally, check if you can see a connection attempt in the server console. If you can't, it's likely a network issue.
 
 For console players specifically: If only they can't join, while other Bedrock players can, it is likely an issue with their console connecting method.
