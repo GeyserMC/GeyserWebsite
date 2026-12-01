@@ -803,6 +803,24 @@ export const providersData: HostingProvider[] = [
         }
     },
     {
+        name: 'PepeHost',
+        url: 'https://pepehost.eu/',
+        updated: '2026-12-01',
+        links: {
+            article: 'https://pepehost.eu/en/guides/minecraft/minecraft-java-bedrock-crossplay/',
+            discord: 'https://dc.pepehost.pl/'
+        },
+        config: {
+            udp: ports.assign,
+            notes: [
+                translate({
+                    id: 'providers.provider.pepehost.config.subdomain',
+                    message: "Bedrock players can also join with the free subdomain from the Subdomain tab of the panel and the default port 19132."
+                })
+            ]
+        }
+    },
+    {
         name: 'Physgun',
         url: 'https://physgun.com/',
         updated: '2026-07-10',
