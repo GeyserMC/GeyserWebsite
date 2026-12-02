@@ -72,6 +72,10 @@ const customInstallLocations = {
     settings_tab_bedrock_crossplay: translate({
         id: 'providers.config.templates.install_location.settings_tab_bedrock_crossplay',
         message: "In the Settings tab of the server panel, turn on 'Bedrock crossplay' and restart the server."
+    }),
+    crossplay_tab: translate({
+        id: 'providers.config.templates.install_location.crossplay_tab',
+        message: "In the Crossplay tab of the server panel, click 'Enable crossplay' and restart the server."
     })
 }
 
@@ -863,10 +867,7 @@ export const providersData: HostingProvider[] = [
             support: 'https://playyourway.com.au/contact',
             discord: 'https://discord.gg/cK3dPsNDYk'
         },
-        install: translate({
-            id: 'providers.provider.play_your_way.install',
-            message: "In the Crossplay tab of your server panel, click 'Enable crossplay' and restart the server. The tab installs Geyser and Floodgate and shows your Bedrock port."
-        }),
+        install: customInstallLocations.crossplay_tab,
         config: { preconfigured: true, port: ports.fromHost },
         notices: {
             info: translate({
