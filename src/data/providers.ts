@@ -72,6 +72,10 @@ const customInstallLocations = {
     settings_tab_bedrock_crossplay: translate({
         id: 'providers.config.templates.install_location.settings_tab_bedrock_crossplay',
         message: "In the Settings tab of the server panel, turn on 'Bedrock crossplay' and restart the server."
+    }),
+    crossplay_tab: translate({
+        id: 'providers.config.templates.install_location.crossplay_tab',
+        message: "In the Crossplay tab of the server panel, click 'Enable crossplay' and restart the server."
     })
 }
 
@@ -863,6 +867,25 @@ export const providersData: HostingProvider[] = [
         },
         install: customInstallLocations.enable_bedrock_crossplay_option,
         config: { preconfigured: true, port: 19132 }
+    },
+    {
+        name: 'Play Your Way',
+        url: 'https://playyourway.com.au/',
+        updated: '2026-11-29',
+        links: {
+            article: 'https://playyourway.com.au/help/how-to-let-bedrock-players-join-java',
+            support: 'https://playyourway.com.au/contact',
+            discord: 'https://discord.gg/cK3dPsNDYk'
+        },
+        install: customInstallLocations.crossplay_tab,
+        config: { preconfigured: true, port: ports.fromHost },
+        notices: {
+            info: translate({
+                id: 'providers.provider.play_your_way.info',
+                message: "Crossplay needs a plan with at least 2 GB of memory."
+            })
+        },
+        proxies_unsupported: true
     },
     {
         name: 'PUBCS',

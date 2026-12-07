@@ -54,6 +54,7 @@ strings at the top of `providers.ts` wherever they fit, and to write their own t
 | Your existing servers are moved to NetherNet for your customers     | `notices: { info: infos.auto_migrated_to_nethernet }`             |
 | An "Enable Bedrock crossplay?" option when changing server software | `install: customInstallLocations.enable_bedrock_crossplay_option` |
 | A "Bedrock crossplay" toggle in the Settings tab of your panel      | `install: customInstallLocations.settings_tab_bedrock_crossplay`  |
+| An "Enable crossplay" button in a Crossplay tab of your panel       | `install: customInstallLocations.crossplay_tab`                   |
 | Players use a different address than the Java server's              | `config.notes: [javaAddressInstruction]`                          |
 | You only serve one region                                           | `notices: { info: onlyServesRegion('Australia') }`                |
 
