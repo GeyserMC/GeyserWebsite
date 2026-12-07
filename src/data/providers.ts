@@ -192,6 +192,10 @@ export const providersData: HostingProvider[] = [
             info: translate({
                 id: 'providers.provider.aternos.info',
                 message: "Aternos automatically installs the latest version of Geyser and Floodgate, but does not auto update it. To update, reinstall the plugin (no need to uninstall Geyser/deleting the plugin files)."
+            }),
+            warn: translate({
+                id: 'providers.provider.aternos.warn',
+                message: "You *must* use port 19132 when connecting on bedrock, using your server's port no longer works after the NetherNet update."
             })
         },
         proxies_unsupported: true
@@ -380,7 +384,13 @@ export const providersData: HostingProvider[] = [
         },
         install: customInstallLocations.plugin_list,
         // Same setup as Aternos: NetherNet runs on 19132 for all servers
-        config: { preconfigured: true, port: 19132 }
+        config: { preconfigured: true, port: 19132 },
+        notices: {
+            warn: translate({
+                id: 'providers.provider.exaroton.warn',
+                message: "You *must* use port 19132 when connecting on bedrock, using your server's port no longer works after the NetherNet update."
+            })
+        }
     },
     {
         name: 'ExtraVM',
