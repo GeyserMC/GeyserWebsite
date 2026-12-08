@@ -497,6 +497,16 @@ export const providersData: HostingProvider[] = [
         config: { udp: ports.newPort, confirmed: false }
     },
     {
+        name: 'GameServerKings',
+        url: 'https://www.gameserverkings.com/games/minecraft/',
+        updated: '2026-12-07',
+        links: {
+            article: 'https://www.gameserverkings.com/knowledge-base/minecraft/geyser-crossplay/',
+            support: 'https://www.gameserverkings.com/contact/'
+        },
+        config: { udp: ports.allocated, confirmed: false }
+    },
+    {
         name: 'GGServers',
         url: 'https://ggservers.com',
         updated: '2026-07-10',
