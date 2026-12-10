@@ -528,7 +528,7 @@ export const providersData: HostingProvider[] = [
         updated: '2025-03-22',
         config: { udp: ports.allocated, confirmed: false }
     },
-        {
+    {
         name: 'Host Havoc',
         url: 'https://hosthavoc.com/minecraft',
         updated: '2026-12-10',
