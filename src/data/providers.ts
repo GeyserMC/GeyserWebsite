@@ -531,8 +531,13 @@ export const providersData: HostingProvider[] = [
     {
         name: 'Host Havoc',
         url: 'https://hosthavoc.com/minecraft',
-        updated: '2024-12-23',
-        config: { udp: ports.newPort, confirmed: false }
+        updated: '2026-12-10',
+        links: {
+            article: 'https://hosthavoc.com/wiki/game-servers/minecraft/setup-geyser',
+            support: 'https://hosthavoc.com/billing/submitticket.php',
+            discord: 'https://discord.gg/cpCjhxAacn'
+        },
+        config: { udp: 'java' }
     },
     {
         name: 'Hosterfy',
