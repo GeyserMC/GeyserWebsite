@@ -607,11 +607,19 @@ export const providersData: HostingProvider[] = [
     {
         name: 'MC-HOST24.de',
         url: 'https://mc-host24.de/',
-        updated: '2024-12-23',
+        links: {
+            article: 'https://docs.mc-host24.de/docs/minecraft-server/bedrock-spieler',
+            discord: 'https://discord.mc-host24.de/'
+        },
+        updated: '2026-12-15',
         config: {
-            udp: ports.newPort,
-            confirmed: false,
-            notes: [javaAddressInstruction]
+            udp: {
+                obtain: translate({
+                    id: 'providers.provider.mc-host24.port',
+                    message: "Schalte einen zusätzlichen Port im "Meine Server" Tab des Hauptpanels frei (https://mc-host24.de/myservers#gameserver)."
+                    })
+                },
+            confirmed: false
         }
     },
     {
