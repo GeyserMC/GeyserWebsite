@@ -616,7 +616,7 @@ export const providersData: HostingProvider[] = [
             udp: {
                 obtain: translate({
                     id: 'providers.provider.mc-host24.port',
-                    message: "Schalte einen zusätzlichen Port im "Meine Server" Tab des Hauptpanels frei (https://mc-host24.de/myservers#gameserver)."
+                    message: "Schalte einen zusätzlichen Port im 'Meine Server' Tab des Hauptpanels frei (https://mc-host24.de/myservers#gameserver)."
                     })
                 },
             confirmed: false
