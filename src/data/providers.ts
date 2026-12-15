@@ -618,8 +618,7 @@ export const providersData: HostingProvider[] = [
                     id: 'providers.provider.mc-host24.port',
                     message: "Open an additional port in the 'My Servers' tab of the main panel under 'MANAGE PORTS' (https://mc-host24.de/myservers#gameserver). All opened ports support UDP and TCP."
                     })
-                },
-            confirmed: false
+                }
         }
     },
     {
