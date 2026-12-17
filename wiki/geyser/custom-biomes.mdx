@@ -27,7 +27,7 @@ does not know is not applied on that server. The generated resource pack still c
 
 :::info
 On Fabric, NeoForge and Paper, Geyser registers the biomes of the server's datapacks, mods and plugins by itself when it
-starts, with the colors and fog from each biome's own data. On Paper, this needs the server to run the newest Java
+starts, with the colors, fog and ambient ash or spore particles from each biome's own data. On Paper, this needs the server to run the newest Java
 version that Geyser supports. A mapping for such a biome replaces what Geyser read for it, so it has to list every value
 the biome should have.
 :::
@@ -119,10 +119,10 @@ player joins. Every custom biome has to be mapped there, either in a JSON mappin
         keys out rather than setting them to `null`.
 
         When `geyser.bedrock_identifier` is not set, the Java identifier is reused if it is also a valid custom Bedrock
-        identifier. Otherwise Geyser derives one: `geyser:auto_` followed by the first 32 hexadecimal digits of the
-        SHA-256 hash of the full Java identifier. Bedrock identifiers may only contain lowercase letters, digits, `.`,
+        identifier. Otherwise Geyser derives one in the `geyser_auto` namespace, whose path is the first 32 hexadecimal
+        digits of the SHA-256 hash of the full Java identifier. Bedrock identifiers may only contain lowercase letters, digits, `.`,
         `_` and `-` in the namespace and the path, so a Java identifier such as `my_datapack:cave/crystal_caves` gets a
-        derived one. The `minecraft` namespace and the `geyser:auto_` prefix are reserved, so a Java biome in the
+        derived one. The `minecraft` and `geyser_auto` namespaces are reserved, so a Java biome in the
         `minecraft` namespace gets a derived identifier too, and neither can be used for identifiers you set yourself.
         An identifier without a namespace, such as `crystal_caves`, becomes `geyser_custom:crystal_caves`. Set the
         identifier yourself when a resource pack of your own needs to refer to the biome by name.
@@ -134,7 +134,7 @@ player joins. Every custom biome has to be mapped there, either in a JSON mappin
 
         `geyser.precipitation` adds ambient ash or spore particles, like in the vanilla soul sand valley. When present,
         both keys are required: `type` is one of `ash`, `white_ash`, `red_spores` or `blue_spores`, and `density` is
-        `0.0` or greater. For reference, the vanilla basalt deltas use white ash at a density of `2.0`. This is not rain
+        `0.0` or greater. The types may also be written with the `minecraft:` namespace, such as `minecraft:blue_spores`. For reference, the vanilla basalt deltas use white ash at a density of `2.0`. This is not rain
         or snow, which follow the Java climate.
     </TabItem>
     <TabItem value="api" label="Geyser API">
@@ -161,7 +161,7 @@ player joins. Every custom biome has to be mapped there, either in a JSON mappin
                         .grassColor(new Color(0x5f9f45))
                         .foliageColor(new Color(0x4f8f3f))
                         .dryFoliageColor(new Color(0x9e814d))
-                        .precipitation(CustomBiomePrecipitation.of(CustomBiomePrecipitation.Type.BLUE_SPORES, 2.0f)))
+                        .precipitation(CustomBiomePrecipitation.of(CustomBiomePrecipitation.BLUE_SPORES, 2.0f)))
                     .build());
         }
         ```
@@ -173,18 +173,22 @@ player joins. Every custom biome has to be mapped there, either in a JSON mappin
 
         Identifiers passed to `builder(Identifier)` must be fully namespaced: `Identifier.of("crystal_caves")` is in
         the `minecraft` namespace, which is rejected. Invalid identifiers, tags and values throw an
-        `IllegalArgumentException` as soon as they are passed to a builder.
+        `IllegalArgumentException` as soon as they are passed to a builder, and `null` throws a `NullPointerException`.
+        The precipitation types are identifiers, with constants for the four Bedrock supports:
+        `CustomBiomePrecipitation.ASH`, `WHITE_ASH`, `RED_SPORES` and `BLUE_SPORES`.
 
         Registering after the event has been fired, or with a definition that was not created through one of these
         builders, throws a `CustomBiomeDefinitionRegisterException`, as does reusing a Java biome or a Bedrock identifier
-        that is already registered. The map returned by `customBiomeDefinitions()` lists what is already registered,
-        including the biomes from JSON mappings.
+        that is already registered, except as described below. The map returned by `customBiomeDefinitions()` lists
+        what is already registered, including the biomes Geyser registered from the server and from JSON mappings.
     </TabItem>
 </Tabs>
 
 Every Java biome and every Bedrock identifier can only be registered once, across JSON mappings and extensions
-together. Mappings files are read in sorted order, and the biomes in a file in sorted order, before the API event fires.
-The first registration wins and later ones are rejected.
+together. Geyser first registers the server's biomes, then reads the mappings files in sorted order, and the biomes in a
+file in sorted order, and then fires the API event. The first registration wins and later ones are rejected, with one
+exception: a mapping or an extension may register a Java biome that Geyser registered from the server, which replaces
+Geyser's definition. Its Bedrock identifier still cannot be reused for a different Java biome.
 
 ---
 
@@ -214,13 +218,13 @@ The first registration wins and later ones are rejected.
 <details>
     <summary>Providing the visuals yourself</summary>
     Instead of having Geyser generate the visuals, a mappings file can name a resource pack that already contains
-    them. Set `mappings_options.pack_uuid` to the `header.uuid` of that pack's manifest, and add the pack to
+    them. Set `options.pack_uuid` to the `header.uuid` of that pack's manifest, and add the pack to
     Geyser as described on the [resource packs](/wiki/geyser/packs) page. This applies to every biome in that file.
 
     ```json
     {
       "format_version": 1,
-      "mappings_options": {
+      "options": {
         "pack_uuid": "8caa1b2a-0b23-4d55-9b46-8a3c2d9f0e11"
       },
       "biomes": {
@@ -235,7 +239,7 @@ The first registration wins and later ones are rejected.
     ```
 
     The biomes in such a file cannot have visual values, including particles and water opacity; a biome that has them
-    is rejected. A `pack_uuid` that is not a valid UUID keeps every biome in the file from loading. When no pack with
+    is rejected. An `options` object without a valid `pack_uuid` makes Geyser skip the whole file, including any other mappings in it. When no pack with
     that UUID is registered, Geyser logs a warning on startup, but the biomes are still registered.
 
     Define the biome in the pack in a `biomes/<name>.client_biome.json` file whose
@@ -250,8 +254,8 @@ definition per biome and, when needed, fog, atmosphere and water settings. The p
 a resource pack you add yourself takes precedence over it. Its manifest declares a minimum engine version of `1.26.0`.
 
 A registered mapping can still fall back to the vanilla biome during a session: a biome is not applied when a later
-backend server sends it with a different climate than the one already sent to the client. Geyser logs a warning when
-mappings could not be applied to a player.
+backend server sends it with a different climate than the one already sent to the client, or when the session runs
+out of custom biome IDs. With debug logging enabled, Geyser logs which biomes could not be applied to a player.
 
 ## Vibrant Visuals
 
