@@ -1,16 +1,15 @@
 ---
 title: Custom Biomes
-description: Geyser can map Java biomes to custom Bedrock biomes, with colors, fog and ambient particles supplied through JSON mappings or the Geyser API.
+description: Geyser can map Java biomes to custom Bedrock biomes, with colors, fog and ambient particles automatically or manually with JSON mappings or the Geyser API.
 ---
 
 import Tabs from "@theme/Tabs";
 import TabItem from "@theme/TabItem";
 
-Minecraft: Java Edition servers can add biomes through datapacks and mods. Bedrock Edition does not know these biomes,
-so without a custom biome Geyser shows them as a vanilla biome that fits the dimension, with vanilla colors and fog.
+Minecraft: Java Edition servers can add custom biomes through datapacks and mods. Bedrock Edition also supports custom biomes, but requires a resource pack and a definition to see them.
 
-A custom biome mapping gives a Java biome a Bedrock biome of its own. The colors, fog and ambient particles for it are
-supplied through JSON mappings or the Geyser API, and Geyser generates a resource pack from those values and sends it to
+A custom biome mapping gives a Java biome an associated Bedrock biome equivalent. The colors, fog and ambient particles for it are
+supplied automatically (on setups without proxies), or manually through JSON mappings or the Geyser API, and Geyser generates a resource pack from those values and sends it to
 Bedrock clients alongside any other packs.
 
 Rain and snow are not part of the mappings. They use the base temperature, downfall and precipitation of the Java biome
