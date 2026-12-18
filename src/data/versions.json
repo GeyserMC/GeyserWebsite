@@ -7,6 +7,6 @@
         }
     },
     "java": {
-        "supported": "26.4"
+        "supported": "26.4.1"
     }
 }
