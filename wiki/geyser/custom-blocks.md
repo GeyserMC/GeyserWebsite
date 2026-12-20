@@ -212,6 +212,10 @@ The following details the schema for the mappings file. Only the `name` field is
                                                 - Type: `boolean`
                                                     - Default: `false`
                                                     - Description: Whether the block's tint is masked by its texture's alpha.
+                    - `interactable`:
+                        - Type: `boolean`
+                            - Default: `false`
+                            - Description: Whether the block can be interacted with, such as a door or a button. When enabled, the client predicts the interaction so the player's arm swings when right-clicking the block.
                     - `place_air`:
                         - Type: `boolean`
                             - Default: `true`
