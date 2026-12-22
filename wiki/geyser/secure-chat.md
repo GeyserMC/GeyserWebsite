@@ -28,3 +28,13 @@ Set `enforce_secure_profile: false` in [config.yml](https://www.spigotmc.org/wik
 *Velocity*
 
 Set `force-key-authentication = false` in [velocity.toml](https://github.com/PaperMC/Velocity/blob/dev/3.0.0/proxy/src/main/resources/default-velocity.toml#L19)
+
+# Some Java players still can't see Bedrock chat
+
+Since Java Edition 26.2, players whose Xbox chat setting is "Friends Only" [only see chat messages from their friends](https://www.minecraft.net/en-us/article/minecraft-java-edition-26-2). 
+Messages from Bedrock players who are not on that list are hidden, even with secure chat disabled. They still appear in the server console, and the affected player sees "You can only see friends' chat" when opening chat.
+
+Servers can't change this setting. The affected player, or the parent who manages their account, can open `Options > Online... > Xbox Settings...`, which opens Microsoft's privacy page in a browser, and choose who can communicate with them. 
+They then need to restart the game; rejoining the server is not enough.
+
+Allowing everyone applies to the whole Microsoft account, including other servers and games. For a child's account, that is the parent's decision.
