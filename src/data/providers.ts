@@ -607,6 +607,17 @@ export const providersData: HostingProvider[] = [
         config: { udp: ports.assign, confirmed: false }
     },
     {
+        name: "King's Domain",
+        url: 'https://kingsdomain.uk/',
+        updated: '2026-12-24',
+        links: {
+            article: 'https://kingsdomain.uk/docs/minecraft-java#second-port',
+            support: 'https://dash.kingsdomain.uk/support/new',
+            discord: 'https://discord.gg/king-s-domain-hosting-743177886512709743'
+        },
+        config: { udp: ports.assign }
+    },
+    {
         name: 'Lilypad',
         url: 'https://lilypad.gg',
         updated: '2026-10-28',
