@@ -615,6 +615,26 @@ export const providersData: HostingProvider[] = [
         config: { preconfigured: true, port: ports.fromHost }
     },
     {
+        name: 'MACO Core',
+        url: 'https://macocore.com/',
+        updated: '2026-12-15',
+        links: {
+            article: 'https://macocore.com/blog/how-to-let-bedrock-players-join-a-java-minecraft-server',
+            discord: 'https://discord.gg/44EhktnmGa'
+        },
+        install: translate({
+            id: 'providers.provider.maco_core.install',
+            message: "In the Bedrock tab of the server panel, click 'Allow Bedrock players' and restart the server."
+        }),
+        config: { preconfigured: true, port: ports.fromHost },
+        notices: {
+            info: translate({
+                id: 'providers.provider.maco_core.info',
+                message: "Works on Paper and Purpur 1.20.5 to 26.3, and on Fabric and NeoForge 26.3. Modpacks, Vanilla and Forge are not supported. The Bedrock port is one of your server's extra ports, shown in the Bedrock tab."
+            })
+        }
+    },
+    {
         name: 'MC-HOST24.de',
         url: 'https://mc-host24.de/',
         updated: '2024-12-23',
