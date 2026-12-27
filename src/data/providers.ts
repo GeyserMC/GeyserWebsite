@@ -484,6 +484,21 @@ export const providersData: HostingProvider[] = [
         config: { udp: ports.newPort, confirmed: false }
     },
     {
+        name: 'FreaksMC',
+        url: 'https://freaksmc.com/',
+        updated: '2026-12-26',
+        links: {
+            article: 'https://freaksmc.com/blog/set-up-geyser-crossplay',
+            discord: 'https://discord.gg/mpEBKqGbuS'
+        },
+        install: translate({
+            id: 'providers.provider.freaksmc.install',
+            message: "Open the Bedrock tab on your server's page in the panel and click 'Add Bedrock crossplay'."
+        }),
+        config: { preconfigured: true, port: ports.fromHost },
+        notices: { info: onlyServesRegion('the US and Canada') }
+    },
+    {
         name: 'FreeMcServer.net',
         url: 'https://freemcserver.net',
         updated: '2025-12-14',
