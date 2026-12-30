@@ -131,7 +131,6 @@ export const providersData: HostingProvider[] = [
                     message: "Open the Network tab of your server in the AnkSOFT game panel and click 'Create Allocation'. If the button is not shown, ask AnkSOFT support for an additional port."
                 })
             },
-            confirmed: false
         }
     },
     {
