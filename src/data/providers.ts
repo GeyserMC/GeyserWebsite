@@ -125,12 +125,13 @@ export const providersData: HostingProvider[] = [
             discord: 'https://discord.gg/kGwcKQKYXa'
         },
         config: {
-            udp: {
-                obtain: translate({
-                    id: 'providers.provider.anksoft.port',
-                    message: "Open the Network tab of your server in the AnkSOFT game panel and click 'Create Allocation'. If the button is not shown, ask AnkSOFT support for an additional port."
+            udp: ports.assign,
+            notes: [
+                translate({
+                    id: 'providers.provider.anksoft.config.other',
+                    message: "Ports are added in the Network tab of the AnkSOFT game panel with 'Create Allocation'. If your plan does not include an additional port, contact AnkSOFT support to get one."
                 })
-            },
+            ]
         }
     },
     {
