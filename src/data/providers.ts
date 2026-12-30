@@ -550,14 +550,14 @@ export const providersData: HostingProvider[] = [
     {
         name: 'HaskHosting',
         url: 'https://haskhosting.com.br/en/',
-        updated: '2026-12-29',
+        updated: '2026-12-30',
         links: {
             article: 'https://haskhosting.com.br/en/guides/bedrock-players/',
             support: 'https://cliente.haskhosting.com.br/submitticket.php',
             discord: 'https://discord.haskhosting.com.br/'
         },
         install: customInstallLocations.plugin_list,
-        config: { udp: ports.askHost, confirmed: false }
+        config: { udp: ports.askHost }
     },
     {
         name: 'Hicoria',
