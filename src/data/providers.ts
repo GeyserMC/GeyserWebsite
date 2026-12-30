@@ -228,7 +228,7 @@ export const providersData: HostingProvider[] = [
         },
         install: translate({
             id: 'providers.provider.baguetoast.install',
-            message: "Choose the 'Java + Bedrock (crossplay)' edition when ordering your server, or select it later on the 'Changer de jeu ou de version' page of the panel. Geyser and Floodgate are then installed and configured automatically."
+            message: "Choose the 'Java + Bedrock (crossplay)' edition when ordering your server, or select it later on the 'Changer de jeu ou de version' page of the panel."
         }),
         config: { preconfigured: true, port: ports.fromHost }
     },
