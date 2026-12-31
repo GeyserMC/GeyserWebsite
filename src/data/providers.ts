@@ -116,6 +116,25 @@ export const providersData: HostingProvider[] = [
         config: { udp: ports.assign }
     },
     {
+        name: 'AnkSOFT',
+        url: 'https://www.anksoft.net/',
+        updated: '2026-12-30',
+        links: {
+            article: 'https://www.anksoft.net/blog/minecraft-sunucu-kiralama-java-ve-bedrock-sunucu-birlestirme-geysermc-floodgate-kurulumu',
+            support: 'https://www.anksoft.net/ticket',
+            discord: 'https://discord.gg/kGwcKQKYXa'
+        },
+        config: {
+            udp: ports.assign,
+            notes: [
+                translate({
+                    id: 'providers.provider.anksoft.config.other',
+                    message: "Ports are added in the Network tab of the AnkSOFT game panel with 'Create Allocation'. If your plan does not include an additional port, contact AnkSOFT support to get one."
+                })
+            ]
+        }
+    },
+    {
         name: 'Anvil-MC',
         url: 'https://anvil-mc.com/',
         updated: '2026-10-20',
