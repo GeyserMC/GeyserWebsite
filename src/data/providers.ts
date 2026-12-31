@@ -219,6 +219,20 @@ export const providersData: HostingProvider[] = [
         config: { udp: ports.newPort, confirmed: false }
     },
     {
+        name: 'BagueToast',
+        url: 'https://baguetoast.com/games/minecraft',
+        updated: '2026-12-29',
+        links: {
+            article: 'https://wiki.baguetoast.com/guides-jeux/minecraft/#crossplay--jouer-avec-des-consoles-et-mobiles',
+            discord: 'https://discord.gg/xjgyqr3hKw'
+        },
+        install: translate({
+            id: 'providers.provider.baguetoast.install',
+            message: "Choose the 'Java + Bedrock (crossplay)' edition when ordering your server, or select it later on the 'Changer de jeu ou de version' page of the panel."
+        }),
+        config: { preconfigured: true, port: ports.fromHost }
+    },
+    {
         name: 'BedrockHost',
         url: 'https://bedrockhost.pl/',
         updated: '2026-11-02',
