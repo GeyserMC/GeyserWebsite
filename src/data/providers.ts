@@ -678,6 +678,21 @@ export const providersData: HostingProvider[] = [
         config: { udp: ports.assign }
     },
     {
+        name: 'KraftHost',
+        url: 'https://krafthost.com/',
+        updated: '2027-01-01',
+        links: {
+            article: 'https://krafthost.com/docs/crossplay-geyser',
+            support: 'https://krafthost.com/support',
+            discord: 'https://krafthost.com/discord'
+        },
+        install: translate({
+            id: 'providers.provider.krafthost.install',
+            message: "Crossplay is ticked by default when you order a Paper, Purpur or Fabric server, so Geyser and Floodgate are installed and configured with the first install. On an existing server, press 'Turn on crossplay' under Ports and connections and restart the server."
+        }),
+        config: { preconfigured: true, port: ports.fromHost }
+    },
+    {
         name: 'Lilypad',
         url: 'https://lilypad.gg',
         updated: '2026-10-28',
